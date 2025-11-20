@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChefMate – Home-Cooked Meals Delivered</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #b62b36;
+            --accent: #1d3557;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: #222;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        header nav a {
+            color: #fff;
+            margin-left: 16px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        header nav a:hover { text-decoration: underline; }
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px 10%;
+            align-items: center;
+            background: #ffecec;
+        }
+        .hero-text { flex: 1 1 280px; padding: 10px; }
+        .hero-text h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        .hero-text p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .hero-buttons .btn { margin-right: 10px; margin-bottom: 10px; }
+        .hero-side { flex: 1 1 260px; padding: 10px; text-align: center; }
+        .hero-promo-box {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            display: inline-block;
+            text-align: left;
+            max-width: 380px;
+        }
+        .hero-promo-box h3 { margin-top: 0; margin-bottom: 5px; }
+        .section { padding: 40px 10%; }
+        .section h2 { margin-top: 0; color: var(--accent); }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .card h3 { margin-top: 0; }
+        .chip {
+            display: inline-block;
+            background: #edf2f7;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin-top: 4px;
+        }
+        .rating { color: #f4a261; font-weight: bold; }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .menu-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-item-info { max-width: 70%; }
+        .menu-item-title { font-weight: bold; }
+        .menu-item-meta { font-size: 13px; color: #555; }
+        #cart-items { font-size: 14px; }
+        #cart-items div { margin-bottom: 4px; }
+        .cart-summary { margin-top: 8px; font-weight: bold; }
+        .status-box {
+            background: #fff8e1;
+            border-left: 5px solid var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .review {
+            padding: 10px;
+            border-left: 4px solid #ccc;
+            margin-bottom: 10px;
+            background: #f9fafb;
+        }
+        .review-author { font-weight: bold; margin-bottom: 2px; }
+        footer {
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 13px;
+            background: #f1f3f5;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ChefMate</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#chefs">Chefs</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart & Order</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Authentic home-cooked meals, delivered to your door</h1>
+        <p>
+            Discover fresh meals made by talented home chefs in your community.
+        </p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="scrollToSection('menu')">Browse Menu</button>
+            <button class="btn btn-outline" onclick="scrollToSection('chefs')">Meet the Chefs</button>
+        </div>
+    </div>
+
+    <div class="hero-side">
+        <div class="hero-promo-box">
+            <h3>Popular Today</h3>
+            <p><strong>Chef Aisha</strong> – Saudi Kabsa (25 SAR)</p>
+            <p><strong>Chef Omar</strong> – Lasagna (30 SAR)</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="chefs">
+    <h2>Featured Home Chefs</h2>
+    <div class="grid-3" id="chef-list"></div>
+</section>
+
+<section class="section" id="menu">
+    <h2>Menu</h2>
+    <div id="menu-list"></div>
+</section>
+
+<section class="section" id="cart">
+    <h2>Cart & Order Status</h2>
+    <div class="grid-3">
+        <div class="card">
+            <h3>Your Cart</h3>
+            <div id="cart-items">Cart is empty.</div>
+            <div id="cart-summary" class="cart-summary"></div>
+            <button class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+        </div>
+        <div class="card">
+            <h3>Order Status</h3>
+            <div id="order-status" class="status-box">
+                No active orders.
+            </div>
+        </div>
+        <div class="card">
+            <h3>Information</h3>
+            <p style="font-size: 14px; color:#555;">
+                Enjoy homemade meals prepared with care.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="reviews">
+    <h2>Customer Reviews</h2>
+    <div id="review-list"></div>
+</section>
+
+<section class="section" id="about">
+    <h2>About ChefMate</h2>
+    <p style="max-width: 800px;">
+        ChefMate connects customers with skilled home chefs offering high-quality, authentic meals.
+    </p>
+</section>
+
+<footer>
+    ChefMate © 2025
+</footer>
+
+<script>
+    const chefs = [
+        {name:"Chef Aisha", cuisine:"Saudi Cuisine", rating:4.9, bio:"Traditional Saudi dishes.", tags:["Kabsa","Rice","Home-style"]},
+        {name:"Chef Omar", cuisine:"Italian", rating:4.7, bio:"Homemade pasta and Italian meals.", tags:["Pasta","Lasagna"]},
+        {name:"Chef Mariam", cuisine:"Healthy Meals", rating:4.8, bio:"Healthy and balanced dishes.", tags:["Healthy","Light"]}
+    ];
+
+    const dishes = [
+        {id:1,name:"Saudi Kabsa",price:25,chef:"Chef Aisha",desc:"Spiced rice with tender chicken.",tag:"Saudi / Main Dish"},
+        {id:2,name:"Homemade Lasagna",price:30,chef:"Chef Omar",desc:"Layers of pasta, cheese, and beef.",tag:"Italian / Main Dish"},
+        {id:3,name:"Grilled Chicken Salad",price:22,chef:"Chef Mariam",desc:"Fresh vegetables with grilled chicken.",tag:"Healthy / Salad"}
+    ];
+
+    const reviews = [
+        {author:"Ahmed",text:"Amazing taste and quick delivery!",rating:5},
+        {author:"Sara",text:"The lasagna was delicious.",rating:4},
+        {author:"Omar",text:"Very smooth ordering experience.",rating:5}
+    ];
+
+    let cart = [];
+    let orderId = 1001;
+    let orderTimeouts = [];
+
+    function renderChefs() {
+        const container = document.getElementById("chef-list");
+        chefs.forEach(c=>{
+            const div=document.createElement("div");
+            div.className="card";
+            div.innerHTML=`<h3>${c.name}</h3>
+                <p><span class="rating">★ ${c.rating}</span> – ${c.cuisine}</p>
+                <p>${c.bio}</p>
+                <div>${c.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`;
+            container.appendChild(div);
+        });
+    }
+
+    function renderMenu() {
+        const container = document.getElementById("menu-list");
+        dishes.forEach(dish=>{
+            const div=document.createElement("div");
+            div.className="menu-item";
+            div.innerHTML=`
+                <div class="menu-item-info">
+                    <div class="menu-item-title">${dish.name} – <strong>${dish.price} SAR</strong></div>
+                    <div class="menu-item-meta">
+                        By ${dish.chef} • ${dish.tag}<br>
+                        <span>${dish.desc}</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart(${dish.id})">Add to Cart</button>`;
+            container.appendChild(div);
+        });
+    }
+
+    function renderReviews() {
+        const container=document.getElementById("review-list");
+        reviews.forEach(r=>{
+            const div=document.createElement("div");
+            div.className="review";
+            div.innerHTML=`<div class="review-author">${r.author} – ★ ${r.rating}</div>
+                <div>${r.text}</div>`;
+            container.appendChild(div);
+        });
+    }
+
+    function addToCart(id) {
+        const dish=dishes.find(d=>d.id===id);
+        cart.push(dish);
+        updateCart();
+    }
+
+    function updateCart() {
+        const container=document.getElementById("cart-items");
+        const summary=document.getElementById("cart-summary");
+        if (cart.length===0){
+            container.textContent="Cart is empty.";
+            summary.textContent="";
+            return;
+        }
+        let html="";
+        let total=0;
+        cart.forEach(item=>{
+            html+=`${item.name} – ${item.price} SAR<br>`;
+            total+=item.price;
+        });
+        container.innerHTML=html;
+        summary.textContent=`Total: ${total} SAR`;
+    }
+
+    function placeOrder() {
+        if (cart.length===0){ alert("Cart is empty."); return; }
+        const statusBox=document.getElementById("order-status");
+
+        statusBox.innerHTML=`Order #${orderId}<br>Preparing your meal...`;
+
+        setTimeout(()=>{ statusBox.innerHTML=`Order #${orderId}<br>Out for delivery...`; },3000);
+        setTimeout(()=>{ statusBox.innerHTML=`Order #${orderId}<br>Delivered ✔`; },6000);
+
+        orderId++;
+    }
+
+    function scrollToSection(id){
+        document.getElementById(id).scrollIntoView({behavior:"smooth"});
+    }
+
+    renderChefs();
+    renderMenu();
+    renderReviews();
+</script>
+
+</body>
+</html>
